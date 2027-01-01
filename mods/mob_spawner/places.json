@@ -1,0 +1,42 @@
+{
+"towns": [
+["Gerudo Town", -3784.7, 149.9, 2864.4, 0],
+["Goron City", 1719.1, 499.8, -2456.2, 0],
+["Hateno Village", 3437.5, 236.6, 2101.6, 0],
+["Kakariko Village", 1837.1, 219.2, 996.9, 0],
+["Korok Forest", 418.0, 259.0, -2177.6, 0],
+["Lurelin Village", 2920.2, 106.9, 3444.9, 0],
+["Rito Village", -3607.2, 286.8, -1805.5, 0],
+["Tarrey Town", 3969.4, 234.4, -1611.7, 0],
+["Zora's Domain", 3315.6, 256.5, -501, 0]
+],
+"stables": [
+["Dueling Peaks Stable", 1745.4, 116.5, 1922.6, 0],
+["East Akkala Stable", 4249.8, 232.4, -2756.9, 0],
+["Foothill Stable", 2613.3, 256.2, -1143.5, 0],
+["Gerudo Canyon Stable", -2803.8, 137.9, 2225.8, 0],
+["Highland Stable", 529.6, 155.8, 3450.9, 0],
+["Lakeside Stable", 1552.0, 168.8, 3537.8, 0],
+["Outskirt Stable", -1449.5, 140.4, 1269.0, 0],
+["Rito Stable", -3255.6, 227.1, -1757.6, 0],
+["Riverside Stable", 384.8, 122.3, 1035.7, 0],
+["Serenne Stable", -1559.4, 214.8, -1799.1, 0],
+["Snowfield Stable", -1654.9, 341.9, -2572.2, 0],
+["South Akkala Stable", 3149.8, 309.4, -1692.7, 0],
+["Tabantha Bridge Stable", -2931.6, 277.0, -547.6, 0],
+["Wetland Stable", 869.9, 132.5, 199.5, 0],
+["Woodland Stable", 1059.7, 128.8, -1105.5, 0]
+],
+"others": [
+["Abandoned North Mine", 1649.0, 505.0, -2816.9, 0],
+["Akkala Ancient Tech Lab", 4507.4, 352.3, -3146.3, 0],
+["Fastback Shrine", 177.5, 124.4, 30.0, -90],
+["Flight Range", -3800.2, 268.2, -2314.6, 0],
+["Forgotten Temple", -1423.2, 36.9, -2260.9, 0],
+["Hateno Ancient Tech Lab", 3779.7, 356.4, 2111.1, 0],
+["Hyrule Castle", -254, 141.0, -544.7, 0],
+["Kara Kara Bazaar", -3196.0, 130.0, 2549.3, 0],
+["Southern Mine", 1657.9, 431.5, -1973.8, 0],
+["Yiga Clan Hideout", -3562, 454.8, 1337.5, 0]
+]
+}

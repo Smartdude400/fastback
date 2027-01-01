@@ -1,0 +1,46 @@
+# ---- made on your computer from your own game: never upload ----
+# the modkit is a repository of its own; mods/build.py fetches it
+modkit/
+mods/*/mod/
+mods/*/data/*
+!mods/car_shrine/data/room.json
+mods/*/textures/
+mods/*/pictures/
+mods/*/source/car.h
+mods/*/source/lists.h
+mods/*/source/mobs.h
+# Blender files: some hold models from the game, and every one holds your Windows user name
+*.blend
+*.blend[0-9]*
+# any game file, wherever it is
+*.pack
+*.sbfres
+*.bfres
+*.sbactorpack
+*.sbeventpack
+*.sbyml
+*.byml
+*.smubin
+*.srsizetable
+*.sbitemico
+*.sstera
+*.bars
+*.sarc
+*.ssarc
+*.sblarc
+*.shksc
+*.hkrb
+*.nso
+*.nsp
+*.xci
+*.keys
+subsdk*
+extracted/
+*.sav
+# ---- private ----
+.claude/settings.local.json
+.claude/launch.json
+# ---- programs and leftovers ----
+__pycache__/
+*.pyc
+*.log

@@ -1,0 +1,9 @@
+# How the car drives. Change a number, save, close the game, run go.cmd.
+# name | number | what it does (unit)
+turn_circle | 6.0  | tightest curve when slow (metres; smaller = tighter)
+turn_grip   | 13   | how hard it can corner when fast (metres per second, every second; bigger = sharper turns at speed)
+steer_quick | 6    | how quickly the steering follows the stick (bigger = quicker)
+side_grip   | 7    | how firmly the tyres hold sideways (small = slides like on ice, big = on rails)
+flat        | 14   | how firmly the car stays level instead of leaning
+hill        | 1.6  | strength uphill while W is held: the car keeps the speed it came with, never more (smaller = it gets slower on steep ramps)
+reverse     | 5.5  | how fast it drives backwards with S (metres per second)

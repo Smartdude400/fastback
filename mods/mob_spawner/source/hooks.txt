@@ -1,0 +1,13 @@
+slot 1
+c_frame   0xe67a14   0xe66df4
+c_pad0    0x15a0b10  0xeb1948
+c_pad1    0x15a0b20  0xeb1af8
+c_pad2    0x15a0b30  0xeb1b10
+c_pad3    0x15a0b40  0xeb1b28
+c_pad4    0x15a0b50  0xeb1b40
+# how fast Link runs
+c_speed   0xce9810    0xcd7410,0xcd7434
+# teleporting: the game must not stop and wait for the land
+c_gate    0x10b7a40   0xc43cbc
+# the weather
+c_sky     0x14315d4   0x1429080,0x1429094

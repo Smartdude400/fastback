@@ -1,0 +1,93 @@
+# The menu. [Group], then: Name shown | the game's name | what it carries (weapon, bow, shield; optional) | distance from Link in metres (optional)
+[Bokoblins]
+Bokoblin | Enemy_Bokoblin_Junior | Weapon_Sword_004, Weapon_Shield_004
+Bokoblin archer | Enemy_Bokoblin_Junior | Weapon_Bow_004
+Blue Bokoblin | Enemy_Bokoblin_Middle | Weapon_Sword_005, Weapon_Shield_005
+Black Bokoblin | Enemy_Bokoblin_Senior | Weapon_Sword_006, Weapon_Shield_006
+Silver Bokoblin | Enemy_Bokoblin_Dark | Weapon_Lsword_006
+Golden Bokoblin | Enemy_Bokoblin_Gold | Weapon_Spear_006
+Stalkoblin | Enemy_Bokoblin_Bone_Junior_AllDay | Weapon_Sword_019
+Cursed Bokoblin | Enemy_GanonGrudge
+[Moblins]
+Moblin | Enemy_Moriblin_Junior | Weapon_Lsword_010
+Blue Moblin | Enemy_Moriblin_Middle | Weapon_Spear_011
+Black Moblin | Enemy_Moriblin_Senior | Weapon_Lsword_012
+Silver Moblin | Enemy_Moriblin_Dark | Weapon_Spear_012
+Golden Moblin | Enemy_Moriblin_Gold | Weapon_Lsword_012
+Stalmoblin | Enemy_Moriblin_Bone_Junior | Weapon_Lsword_019
+Cursed Moblin | Enemy_GanonGrudge_01
+[Lizalfos]
+Lizalfos | Enemy_Lizalfos_Junior | Weapon_Sword_007, Weapon_Shield_007
+Blue Lizalfos | Enemy_Lizalfos_Middle | Weapon_Spear_008
+Black Lizalfos | Enemy_Lizalfos_Senior | Weapon_Sword_009, Weapon_Shield_009
+Silver Lizalfos | Enemy_Lizalfos_Dark | Weapon_Sword_009, Weapon_Shield_009
+Golden Lizalfos | Enemy_Lizalfos_Gold | Weapon_Spear_009
+Fire Lizalfos | Enemy_Lizalfos_Fire | Weapon_Sword_008
+Ice Lizalfos | Enemy_Lizalfos_Ice | Weapon_Sword_008
+Electric Lizalfos | Enemy_Lizalfos_Electric | Weapon_Sword_008
+Stalizalfos | Enemy_Lizalfos_Bone_Junior | Weapon_Sword_020
+Cursed Lizalfos | Enemy_GanonGrudge_02
+[Lynels]
+Lynel | Enemy_Lynel_Junior | Weapon_Sword_016, Weapon_Bow_009, Weapon_Shield_016 | 14
+Blue-Maned Lynel | Enemy_Lynel_Middle | Weapon_Lsword_016, Weapon_Bow_009 | 14
+White-Maned Lynel | Enemy_Lynel_Senior | Weapon_Spear_017, Weapon_Bow_026 | 14
+Silver Lynel | Enemy_Lynel_Dark | Weapon_Sword_018, Weapon_Bow_032, Weapon_Shield_018 | 14
+Golden Lynel | Enemy_Lynel_Gold | Weapon_Lsword_018, Weapon_Bow_032 | 14
+[Giants]
+Hinox | Enemy_Giant_Junior | | 16
+Blue Hinox | Enemy_Giant_Middle | | 16
+Black Hinox | Enemy_Giant_Senior | | 16
+Stalnox | Enemy_Giant_Bone_AllDay | | 16
+Stone Talus | Enemy_Golem_Junior | | 18
+Frost Talus | Enemy_Golem_Ice | | 18
+Igneo Talus | Enemy_Golem_Fire | | 18
+Stone Pebblit | Enemy_Golem_Little
+Frost Pebblit | Enemy_Golem_Little_Ice
+Igneo Pebblit | Enemy_Golem_Little_Fire
+[Guardians]
+Guardian Stalker | Enemy_Guardian_A | | 25
+Guardian Skywatcher | Enemy_Guardian_C | | 30
+Guardian Turret | Enemy_Guardian_B | | 25
+Decayed Guardian | Enemy_Guardian_A_Fixed_Moss | | 18
+Guardian Scout I | Enemy_Guardian_Mini_Baby
+Guardian Scout II | Enemy_Guardian_Mini_Junior
+Guardian Scout III | Enemy_Guardian_Mini_Middle | | 8
+Guardian Scout IV | Enemy_Guardian_Mini_Senior | | 8
+[Wizzrobes and Yiga]
+Fire Wizzrobe | Enemy_Wizzrobe_Fire | | 8
+Ice Wizzrobe | Enemy_Wizzrobe_Ice | | 8
+Electric Wizzrobe | Enemy_Wizzrobe_Electric | | 8
+Meteo Wizzrobe | Enemy_Wizzrobe_Fire_Senior | | 8
+Blizzrobe | Enemy_Wizzrobe_Ice_Senior | | 8
+Thunder Wizzrobe | Enemy_Wizzrobe_Electric_Senior | | 8
+Yiga Footsoldier | Enemy_Assassin_Junior | Weapon_Sword_053 | 8
+Yiga archer | Enemy_Assassin_Shooter_Junior | Weapon_Bow_040 | 12
+Yiga Blademaster | Enemy_Assassin_Middle | Weapon_Lsword_074 | 8
+[Small monsters]
+Chuchu | Enemy_Chuchu_Junior
+Big Chuchu | Enemy_Chuchu_Senior
+Fire Chuchu | Enemy_Chuchu_Fire_Middle
+Ice Chuchu | Enemy_Chuchu_Ice_Middle
+Electric Chuchu | Enemy_Chuchu_Electric_Middle
+Keese | Enemy_Keese_AllDay
+Fire Keese | Enemy_Keese_Fire_AllDay
+Ice Keese | Enemy_Keese_Ice_AllDay
+Electric Keese | Enemy_Keese_Electric_AllDay
+Forest Octorok | Enemy_Octarock_Forest | | 12
+Rock Octorok | Enemy_Octarock_Stone | | 12
+Snow Octorok | Enemy_Octarock_Snow | | 12
+[Animals]
+Wolf | Animal_Wolf_A
+Bear | Animal_Bear_A | | 10
+Boar | Animal_Boar_A
+Deer | Animal_Deer_A | | 10
+Fox | Animal_Fox_A
+Rhino | Animal_Rhino_A | | 12
+Bull | Animal_Bull_A | | 10
+Goat | Animal_Goat_A
+Dog | Animal_Dog_A
+Cucco | Animal_Kokko_A
+Blupee | Animal_RupeeRabbit_A | | 10
+Horse | GameRomHorse01
+[Vehicles]
+Fastback | GameROMFastback | | 4.5

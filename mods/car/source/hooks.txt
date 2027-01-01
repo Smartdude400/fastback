@@ -1,0 +1,18 @@
+slot 3
+# every physics step of a ridable vehicle, with the vehicle as argument
+c_step   0x5cabbc   0x5c82ac
+# the word on the button (Mount -> Get in, only at the car's door) and the hints at the bottom of the screen
+c_label  0xe84870   0xe0f8ec
+c_ui     0xe71004   0xe66e18
+# the rune: the game's eighth one (Master Cycle, needs a paid extra) calls the car instead
+c_summon 0x1535b10  0xb36c78
+# the rune in the car's own shrine
+c_setup  0x11beb6c  0xc4b838   x0=x20 w1=w21
+c_try    0xb38c1c   0xcb1704
+c_open   0xb09cec   0xcb16e4
+c_place  0xb370b0   0xb36f98,0x976c70
+c_ring   0xb36cc0   0xb367e0
+word 0xe7fde4 54000183 d503201f     # its name and picture, without the paid extra
+word 0xe800f0 1a9f97e0 52800020     # Link has it as soon as the memory IsGet_Obj_Motorcycle says so
+word 0xb34d34 54000083 d503201f     # stays chosen after loading
+word 0xe7f9cc 54000e89 d503201f     # its picture in the quick menu
