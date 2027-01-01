@@ -1,6 +1,6 @@
 ![Fastback](docs/images/banner.jpg)
 
-*I promise it looks better in game. Nintendo's lawyers just won't let me prove it.*
+*I promise it looks better in game. I just don’t want Nintendo coming after me*
 
 Three mods for *Breath of the Wild* 1.9.0 in **Savage Wind**, a PC recompilation.
 
