@@ -22,8 +22,7 @@ static void stand(u64 v,f32 h){                                /* from the two w
     f32 ya=dot(a,cu)-BALL_F,za=dot(a,cf),yb=dot(b,cu)-BALL_R,zb=dot(b,cf),d=za-zb; D[32]=ya; D[33]=za; D[34]=yb; D[35]=zb; if(d<.5f) return; f32 k=(ya-yb)/d; tilt+=(lim(-k,-.2f,.2f)-tilt)*lim(h*15,0,1); high+=(lim(ya-k*za,-.3f,.4f)-high)*lim(h*15,0,1); D[36]=tilt; D[37]=high;
 }
 static f32 curve(const f32*k,int n,f32 t){ if(t<=0) return k[0]; int i=(int)t; if(i>=n-1) return k[n-1]; return k[i]+(k[i+1]-k[i])*(t-i); }
-#define REAR_AXLE 1.357f                                       /* the car swings around its rear axle, so many metres behind its middle */
-static f32 roll_f,roll_r,steer,turn_s,door,door_t[3]={0,0,1}; static int door_k;
+static f32 roll_f,roll_r,steer,door,door_t[3]={0,0,1}; static int door_k;
 /* getting out: the game drops Link inside the car and the car pushes him to either side. Hold him where the move ends, beside the door */
 static void put_out(u64 v,u64 p){
     u64 k=FN(u64,0x1530fd8,u64)(p),b=k?AT(u64,k,8):0; D[23]=k!=0; D[24]=b!=0; if(!b) return; f32*C=(f32*)(v+0x398),*L=(f32*)(p+0x398),M[12]; for(int i=0;i<12;i++) M[i]=C[i];
@@ -42,31 +41,7 @@ static void parts(u64 v,f32 speed,f32 h){
     sincos_(-door*.01745329f,&s,&c); f32 d[12]={c,0,s,AT_DOOR[0], 0,1,0,AT_DOOR[1], -s,0,c,AT_DOOR[2]}; bone(m,BONE_DOOR,d);
     sincos_(steer*WHEEL_TURNS,&s,&c); f32 y=AXIS_Y,z=AXIS_Z,q=1-c; f32 t[12]={c,-z*s,y*s,AT_STEER[0], z*s,c+y*y*q,y*z*q,AT_STEER[1], -y*s,y*z*q,c+z*z*q,AT_STEER[2]}; bone(m,BONE_STEER,t);
 }
-void c_step(u64 v){
-    FN(void,0x5cabbc,u64)(v); D[0]++; if(!is_car(v)) return; D[1]++; if(!remember(v)&&inside) return;          /* Link drives another one: the steering below belongs to that one */ { f32*L=link_place(),*C=(f32*)(v+0x398); if(L){ f32 x=L[3]-C[3],y=L[7]-C[7],z=L[11]-C[11]; if(x*x+y*y+z*z<64) AT(u64,D,160)=v; } }          /* for tests: the car beside Link */ u64 b=AT(u64,v,0xbb8); if(!b) return;
-    f32 M[12]; FN(void,0x12d3fa8,u64,f32*)(b,M); V left={M[0],M[4],M[8]},up={M[1],M[5],M[9]},fwd={M[2],M[6],M[10]},vel,w; FN(void,0x12d4c5c,u64,V*)(b,&vel); FN(void,0x12d4cc8,u64,V*)(b,&w); f32 h=step_time(),speed=dot(vel,fwd);
-    /* what the driver does, straight from the stick: nothing of it is left over when he lets go */
-    int mine=AT(u32,BOX,28*8)!=0; f32 raw=mine?AT(s32,BOX,28*8+8)/32767.f:0,gas=mine?AT(s32,BOX,28*8+12)/32767.f:0; if(raw<.12f&&raw>-.12f) raw=0; f32 air=vel.y<-3.5f||vel.y>3.5f?.15f:1;
-    /* reverse: the game's vehicle has none. S brakes first; once it stands the car is moved backwards at a speed that builds up */
-    static f32 back; if(mine&&gas<-.27f&&speed<1.f) back=lim(back+h*R(reverse)*1.2f,0,-gas*R(reverse)); else back=lim(back-h*14,0,R(reverse)); if(!mine||up.y<.6f) back=0; int rev=back>.05f; if(rev) speed=-back;
-    /* steering of its own, because this vehicle would turn by leaning. Two parts: the turn that is wanted, and (push) what the game keeps taking away from it */
-    f32 st=raw,q=speed<0?-speed:speed; turn_s+=(lim(st*1.45f,-1,1)-turn_s)*lim(h*R(steer_quick)*(st==0?2:1),0,1); if(st==0&&turn_s<.02f&&turn_s>-.02f) turn_s=0;
-    f32 rate=q/R(turn_circle),most=R(turn_grip)/(q>1?q:1); if(rate>most) rate=most; static f32 push; f32 yaw=-turn_s*rate*(speed<0?-1:1),now=dot(w,up),d=lim(-left.y*R(flat),-6,6)-dot(w,fwd);
-    if(turn_s==0||q<.3f) push=0; else push=lim(push+(yaw-now)*lim(h*12,0,1),-1.6f,1.6f);
-    f32 e=(yaw+push-now)*(mine?air:lim(h*14,0,1));
-    V n={w.x+fwd.x*d+up.x*e,w.y+fwd.y*d+up.y*e,w.z+fwd.z*d+up.z*e}; FN(u32,SET_SPIN,u64,V*)(b,&n);
-    f32 side=dot(vel,left)-now*REAR_AXLE,cut=side*lim(h*R(side_grip)*air,0,1); if(q>.5f&&(cut>.0005f||cut<-.0005f)){ V t={vel.x-left.x*cut,vel.y-left.y*cut,vel.z-left.z*cut}; FN(void,0x12d3210,u64,V*,f32)(b,&t,1.1920929e-07f); }
-    /* uphill: the game pulls things on the ground about three times as hard as in real life, so the engine alone would stop a metre up a ramp. With W held the car keeps the speed it came with (keep), never more.
-       plate: the moving blocks of the shrine give the tyres no grip at all, the car would stop on them; there it is pushed. start: with the wheels turned the game hardly gets it going */
-    { static f32 keep; f32 off=dot(vel,up); int hill_=fwd.y>.04f,plate=in_shrine()&&M[3]>410&&M[3]<414&&M[11]>-27&&M[11]<12,start=turn_s!=0&&speed<4; if(!hill_) keep=speed; if(keep<4) keep=4;
-      if((hill_||plate||start)&&up.y>.7f&&off<1.2f&&off>-1.2f&&gas>.27f&&speed>-2){ f32 g=0; if(hill_&&speed<keep) g=lim(29.f*fwd.y*R(hill)*h,0,keep-speed); if(plate&&speed<8&&g<10*h) g=10*h; if(start&&g<6*h) g=6*h;
-        if(g>0){ V z; FN(void,0x12d4c5c,u64,V*)(b,&z); z.x+=fwd.x*g; z.y+=fwd.y*g; z.z+=fwd.z*g; FN(void,0x12d3210,u64,V*,f32)(b,&z,1.1920929e-07f); D[39]++; } } }
-    if(rev){ V z; FN(void,0x12d4c5c,u64,V*)(b,&z); f32 g=-back-dot(z,fwd); z.x+=fwd.x*g; z.y+=fwd.y*g; z.z+=fwd.z*g; FN(void,0x12d3210,u64,V*,f32)(b,&z,1.1920929e-07f); }
-    D[15]=st; D[16]=yaw;
-    { u64 p=player(); if(p){ f32*L=(f32*)(p+0x398); u64 as=AT(u64,p,0x560); for(u32 i=0;i<8&&as;i++){ u64 e=FN(u64,0x14a0040,u64,u32,u32)(as,i,0); BOX[20+i]=e?AT(u64,e,8):0; } f32*C=(f32*)(v+0x398); V r={L[3]-C[3],L[7]-C[7],L[11]-C[11]},cl={C[0],C[4],C[8]},cu={C[1],C[5],C[9]},cf={C[2],C[6],C[10]},lf={L[2],L[6],L[10]}; D[17]=dot(r,cl); D[18]=dot(r,cu); D[19]=dot(r,cf); D[20]=dot(lf,cl); D[21]=dot(lf,cf); } }          /* for tests: Link's place and direction, counted from the car */
-    D[2]=left.y; D[3]=speed; AT(f32,BOX,28*8+4)=speed; D[4]=dot(w,up); D[5]=AT(f32,v,0xbb0); D[6]=AT(f32,v,0xbb4); D[7]=AT(f32,v,0xe74); D[8]=AT(f32,v,0xe78); D[9]=h; D[10]=up.y; D[11]=dot(w,fwd); D[12]=dot(vel,left);
-    f32 a=q>1.5f?yaw*2.715f/speed:-turn_s*.5f; steer+=(lim(a,-.5f,.5f)-steer)*lim(h*8,0,1); D[13]=steer; doors(v); D[14]=door; parts(v,speed,h);
-}
+#include "drive.h"
 /* ---- what is on the screen ---- */
 #define PANE_ALPHA 0x59                                        /* how see-through a pane is, with everything in it */
 static struct { u64 v; f32 m[12]; u32 used; } seen[4]; static u32 seen_n;
@@ -138,4 +113,4 @@ static void test_car(void){                                    /* for tests: D[5
 static void in_shrine_step(void){                              /* shrines leave out the part of a frame that looks after the vehicle (ring, creating, fuel); it belongs to this same thread */
     rules(); test_car(); u64 m=AT(u64,MAIN,0x1e0cec8); if(!m||!playing()||!in_shrine()) return; FN(void,0xb366e0,u64)(m);
 }
-__attribute__((constructor,used)) static void car_start(void){ BOX[31]=(u64)D; }
+__attribute__((constructor,used)) static void car_start(void){ BOX[31]=(u64)D; AT(u64,D,240)=(u64)LOG; }

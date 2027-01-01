@@ -13,6 +13,7 @@ typedef struct { const Mob*m; int n,i; f32 x,y,z,fx,fz; } Job; static Job job; s
 /* ---- driving: the mod Fastback Car says at CAR whether Link sits in it, and how fast it goes. W speeds up, S brakes, Shift only gets out once it stands, E and Space do nothing ---- */
 #define CAR (MAIN+0x1e97b00+28*8)
 #define ZR 512ull
+static volatile int flying; static volatile u32 fly_b;          /* flying (cheats.h): Link's own controls rest, the buttons held are in fly_b, the stick in CAR+8 */
 static void driving(u8*t){
     u64 b=AT(u64,t,8); s32 ly=AT(s32,t,20); f32 v=AT(f32,CAR,4); int moving=v>1.f||v<-1.f; if(v<4.f) AT(s32,t,16)=0;          /* slow: with the stick to the side the game would spin the vehicle on the spot and it never gets going. The car reads it from CAR+8 to turn its front wheels */
     u64 n=b&~(u64)(A|B|X);
@@ -20,12 +21,19 @@ static void driving(u8*t){
     if(b&ZR){ AT(s32,t,16)=0; n&=~((1ull<<16)|(1ull<<18)); }          /* aiming: no steering */
     AT(u64,t,8)=n;
 }
+/* Savage Wind has a rule for riding with the keyboard: W together with A or D only steers, the W is thrown away; S with A or D steers at 40 % (horse_keyboard_stick in its runtime/hle/input.c).
+   Good for horses, but a car would stop in every bend and never start with its wheels turned. It knows 'he is riding' by the place this call of the horse's camera comes from.
+   In the car the call comes from here instead; on a horse it goes on as if this function did not exist */
+u64 c_ridecam(u64 out){
+    if(!AT(u32,CAR,0)) __attribute__((musttail)) return FN(u64,0xd57fe0,u64)(out);
+    u64 r=FN(u64,0xd57fe0,u64)(out); __asm__ volatile("":"+r"(r)); return r;          /* the empty line keeps the compiler from leaving this function out of the way back */
+}
 /* ---- buttons: state = {number, buttons, left x y, right x y, ...}, 40 bytes each, newest first ---- */
-static s32 pads(s32 n,u8*s){
+static s32 pads(s32 n,u8*s,u32 who){                           /* who: which controller is being read */
     if(n<=0) return n;
     u64 b=AT(u64,s,8); s32 lx=AT(s32,s,16),ly=AT(s32,s,20); u32 q=(u32)b&0xffff; int can=alive;
     if(ly>17000) q|=UP; if(ly<-17000) q|=DOWN; if(lx>17000) q|=RIGHT; if(lx<-17000) q|=LEFT;
-    { static int idle; if(lx||ly||(b&0xffff)){ idle=0; AT(s32,CAR,8)=b&ZR?0:lx; AT(s32,CAR,12)=ly; } else if(++idle>60){ AT(s32,CAR,8)=0; AT(s32,CAR,12)=0; } }          /* for the car: the stick as it really is. The game asks five controllers in turn; the unused ones say 0 and must not wipe it out */
+    { static int idle; static u32 used; if(lx||ly||(b&0xffff)){ idle=0; used=who; fly_b=(u32)b; AT(s32,CAR,8)=b&ZR?0:lx; AT(s32,CAR,12)=ly; } else if(who==used||++idle>60){ fly_b=0; AT(s32,CAR,8)=0; AT(s32,CAR,12)=0; } }          /* for the car: the stick as it really is. The game asks five controllers in turn; the unused ones say 0 and must not wipe it out, but the one in use counts at once when it is let go */
     u32 e=q&~prev; prev=q; held=q; down|=e; BOX[25]=q;
     if(e&L3) ducked=!(b&(R|R3))&&!open&&!mute;                /* Ctrl alone reached the game first: Link crouches */
     int combo=(b&L3)&&(b&(R|R3)); if(combo&&(e&(L3|R|R3))&&(can||open)){ toggle=1; mute=1; if(ducked){ ducked=0; stand=1; } }
@@ -34,11 +42,11 @@ static s32 pads(s32 n,u8*s){
         u8*t=s+40*i;
         if(pulse) { AT(u64,t,8)=(AT(u64,t,8)&~(0xffffull|STICKS))|L3; AT(s32,t,16)=AT(s32,t,20)=0; }          /* presses Ctrl once more, so that he stands up again */
         else if(open||mute){ AT(u64,t,8)&=~(0xffffull|STICKS); AT(s32,t,16)=0; AT(s32,t,20)=0; }
-        else { if(AT(u64,t,8)&L3) AT(u64,t,8)&=~(u64)(R|R3); if(AT(u32,CAR,0)) driving(t); }
+        else { if(AT(u64,t,8)&L3) AT(u64,t,8)&=~(u64)(R|R3); if(AT(u32,CAR,0)) driving(t); else if(flying){ AT(u64,t,8)&=~((u64)(X|B)|STICKS); AT(s32,t,16)=AT(s32,t,20)=0; } }
     }
     return n;
 }
-#define PAD(k,f) s32 c_pad##k(u8*s,s32 n,const u32*id){ return pads(FN(s32,f,u8*,s32,const u32*)(s,n,id),s); }
+#define PAD(k,f) s32 c_pad##k(u8*s,s32 n,const u32*id){ return pads(FN(s32,f,u8*,s32,const u32*)(s,n,id),s,k<<16|(*id&0xffff)); }
 PAD(0,0x15a0b10) PAD(1,0x15a0b20) PAD(2,0x15a0b30) PAD(3,0x15a0b40) PAD(4,0x15a0b50)
 
 /* ---- creating ---- */

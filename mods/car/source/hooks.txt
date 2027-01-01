@@ -1,6 +1,7 @@
 slot 3
-# every physics step of a ridable vehicle, with the vehicle as argument
-c_step   0x5cabbc   0x5c82ac
+# driving (drive.h): before and after everything the game does with a ridable vehicle in one step
+drive_begin 0xb93184  0x5c81a4
+drive_end   0x5cb838  0x5c8390
 # the word on the button (Mount -> Get in, only at the car's door) and the hints at the bottom of the screen
 c_label  0xe84870   0xe0f8ec
 c_ui     0xe71004   0xe66e18

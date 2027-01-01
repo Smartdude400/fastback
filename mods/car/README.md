@@ -4,7 +4,7 @@ A car Link can drive. Create it with the Mob Spawner: Ctrl + R (controller: pres
 **Driving** (keyboard, controller in brackets): walk to the driver's door, E (A) says "Get in". W (stick forward) speeds up, S (stick back) brakes and then reverses, A / D steer. Standing still, Left Shift (B) gets out; with a bow in hand the first press only puts it away. Aim the bow (ZR) to lean out of the window: no steering while aiming. E and Space do nothing in the car. These controls come from Mob Spawner, so keep it on.
 
 **Changing it** (then close the game and run `go.cmd`)
-- How it drives: `drive.txt`.
+- How it drives: `drive.txt`. The program for it: `source/drive.h`.
 - The moves: `motions.py` makes them; `car_animation.blend` shows them (it is made new every time, so changes by hand in it are lost).
 - The car: `car_build.py` (from `car_original.blend`, which is made from the file in `download`), colours in `atlas.py`. The program: `source/main.c`.
 

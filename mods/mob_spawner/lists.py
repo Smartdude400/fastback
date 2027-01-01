@@ -40,5 +40,30 @@ def places(M=None):
         else: cut.append(q)
     G=[('Towers',sorted(R['Tower'])),('Towns and villages',own['towns']),('Stables',own['stables']),('Other places',own['others'])]
     return G+[(f'Shrines {c[0][0][0]}'+(f' to {c[-1][0][0]}' if c[0][0][0]!=c[-1][0][0] else ''),c) for c in cut]
+def unlocks(M=None):
+    """everything that can be unlocked: ({name: [names of the game's memories]}, [(title, [(quest, [its memories in order])])]). Yes/no memories, except 'number' lists, which are whole numbers"""
+    from fast import dec; raw=lambda f:(lambda b:dec(b) if b[:4]==b'Yaz0' else b)(files.get(f,[])); B,N=set(),set(); kept=set()
+    for b in sarc(raw('Pack/Bootup.pack//GameData/gamedata.ssarc')).values():
+        d=byml(b); B|={e['DataName'] for e in d.get('bool_data',[])}; kept|={e['DataName'] for e in d.get('bool_data',[]) if e['IsSave']}; N|={e['DataName'] for e in d.get('s32_data',[])}
+    S=byml(files.get('Pack/Bootup.pack//Map/MainField/Static.smubin',[])); M=M or messages(); D=[f'Dungeon{i:03d}' for i in range(121)]; T=[f'{i:02d}' for i in range(1,16)]; G=D[:120]          # 120: the car's shrine; it is shown, but finishing it is up to the player
+    book=sorted(x[len('IsRegisteredPictureBook_'):] for x in B if x.startswith('IsRegisteredPictureBook_') and (ROMFS/f"UI/PictureBook/{x[len('IsRegisteredPictureBook_'):]}.jpg").exists())
+    U=dict(shrine_see=[f'Location_{d}' for d in D],shrine_open=[f'{k}_{d}' for d in D for k in('Open','Enter')],shrine_clear=[f'Clear_{d}' for d in G],
+     tower=[f'MapTower_{t}' for t in T],tower_see=[f'Location_MapTower{t}' for t in T],
+     place=sorted({x for x in N if x.startswith('Location_') and not re.match('Location_(Dungeon|MapTower)',x)}),
+     rune=[f'IsGet_Obj_{x}' for x in('RemoteBomb','Magnetglove','StopTimer','IceMaker','Camera','Album','PictureBook','SheikSensor','SheikSensorLv2','RemoteBombLv2','StopTimerLv2')],
+     beast=[f'Clear_Remains{x}' for x in('Water','Fire','Wind','Electric')],fairy=[f'RevivalGreatFairy{i}' for i in range(1,6)],
+     korok=[k['Flag'] for k in S['KorokLocation']],book=[f'IsRegisteredPictureBook_{x}' for x in book],book_size=[f'PictureBookSize_{x}' for x in book],
+     memory=[f'IsPlayed_Demo{i}_0' for i in [*range(126,140),*range(150,154)]],photo=[f'IsGet_MemoryPhoto_{i:03d}' for i in range(1,13)])
+    numbers={'shrine_see','tower_see','place','book_size'}
+    for k,L in U.items():
+        for x in L: assert x in (N if k in numbers else B),f'{x} is not a memory of the game ({k})'
+    K={'Main':('Main quests',[]),'Sub':('Shrine quests',[]),'Mini':('Side quests',[])}
+    Q=byml(raw('Pack/TitleBG.pack//Quest/QuestProduct.sbquestpack'))
+    for q in Q:
+        n=q['Name']; f=f'QuestMsg/QL_{n}.msbt'
+        if q.get('AocVersion') or f not in M: continue                          # needs the paid extra
+        t=plain(show.msbt(M[f]).get(f'QL_{n}_Name','')); F=[x for x in [f'{n}_Ready']+[s.get('NextFlag') for s in q['Steps']] if x in kept and not re.search('Fail|Retire|Escape|Warning|GetOff|Again',x)]          # what goes wrong on the way is left out
+        if t and F and n!='GanonQuest': K[q['Type']][1].append((t[:30],n,F))          # not the last one: the game would count itself as won
+    return U,numbers,[(t,sorted(L) if t!='Main quests' else L) for t,L in K.values()]
 if __name__=='__main__':
-    import sys; sys.stdout.reconfigure(errors='replace'); [print(t,len(r),r[:3],r[-1]) for t,x,r in items()]; [print(t,len(r),r[:2]) for t,r in places()]
+    import sys; sys.stdout.reconfigure(errors='replace'); [print(t,len(r),r[:3],r[-1]) for t,x,r in items()]; [print(t,len(r),r[:2]) for t,r in places()]; U,_,K=unlocks(); print({k:len(v) for k,v in U.items()}); [print(t,len(L),[(a,b,len(f)) for a,b,f in L]) for t,L in K]

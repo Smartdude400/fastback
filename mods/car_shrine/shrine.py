@@ -52,19 +52,15 @@ def gate():
      one('DgnObj_ShutterFence_A_06',GATE,'bay fence',par={**OBJ,'MoveAxis':1,'MoveDis':-7.,'MoveSpeed':1.},OnlyOne=True),
      one('DgnObj_ShutterFenceFrame_A_06',GATE,'bay frame',OnlyOne=True)]
 def moving():
-    """blocks that go up and down by themselves, and the last door with its time limit. As in the game's shrine 063: a clock, a tag that passes its beat on, a block that moves while the tag is on"""
+    """blocks that go up and down by themselves, for ever. As in the game's shrine 063: a clock, a tag that passes its beat on, a block that moves while the tag is on"""
     L=[one('SwitchTimer',(18.5,12.,8.),'clock',par={**OBJ,'WaitTime':BEAT*30.},links=[('BasicSig','beat 0'),('BasicSig','beat 1')])]; to={0:[],1:[]}
     def block(c,y,by,key,speed): L.append(one('DgnObj_BoxShutter_4x4x4_Slow',(c[0],y,c[1]),key,par={**OBJ,'MoveAxis':1,'MoveDis':float(by),'MoveSpeed':speed},OnlyOne=True))
     for i,(c,h,b) in enumerate(SINKING): block(c,h-4,-SINK_DEEP,f'sinking {i}',SINK_SPEED); to[b].append(f'sinking {i}')
     c,h,b=PRESS; block(c,h-4,4,'press',PRESS_SPEED)          # these blocks are 16 m high: let into the road, they rise out of it as a wall
     to[b].append('press')
+    c,h,b=LAST_DOOR; block(c,h,-4,'last door',PRESS_SPEED); to[b].append('last door')          # stands as a wall and sinks into the road on its beat, again and again
     for b in(0,1): L.append(one(('LinkTagAnd','LinkTagNAnd')[b],(18.5,12.,4.-4*b),f'beat {b}',par=TAG,links=[('BasicSig',k) for k in to[b]]))
-    (x,z),h=LAST_DOOR; block((x,z),h,-4,'last door',PRESS_SPEED); a=START_LINE
-    return L+[one('Area',(a[0],a[1]+1.,a[2]),'start area',par=AREA,Scale=[2.,2.,1.5]),
-     one('ActorObserverTag',(a[0]+6,a[1]+6,a[2]),'start watch',par={'ActorName':'GameROMFastback','Count':1,'DefaultBasicSignal':False,'ForceCalcInEvent':False,'IsMagneGrabbed':0,'IsSendMessage':False,'IsStopFromStopTimer':0},links=[('AreaCol','start area'),('BasicSig','started')]),
-     one('LinkTagAnd',(a[0]+6,a[1]+6.5,a[2]),'started',par=TAG,links=[('BasicSig','time')]),          # needed: a watcher cannot talk to the time limit directly. The time counts from the moment the car leaves the line
-     one('SwitchTimeLimited',(a[0]+6,a[1]+7,a[2]),'time',par={**OBJ,'WaitTime':TIME*30.},links=[('BasicSig','in time')]),
-     one('LinkTagAnd',(x,h+9.,z),'in time',par=TAG,links=[('BasicSig','last door')])]
+    return L
 def pack(M,static,dynamic=(),env=('L',135.),room=None,solid=None):
     """writes Pack/Dungeon120.pack; returns what the size table must know"""
     old=sarc(files.get('Pack/Dungeon047.pack')); P={}; K=lambda o:hid(o)

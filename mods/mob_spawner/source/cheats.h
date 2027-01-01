@@ -83,9 +83,34 @@ static void travel(u64 p){
     else if(tp.t[0]>30){ tp.on=0; AT(f32,p,0x860)=L[7]; }
 }
 
+/* ---- flying: Link's body is moved by the program. W A S D go where the camera looks, Space up, Shift down. fly: walls stop him; noclip: nothing does ---- */
+static int fly,noclip,fly_i=1,soft; static const f32 FLYS[6]={6,14,30,60,120,250}; static const char*const FLYN[6]={"Slow","Normal","Fast","Very fast","Super fast","Crazy fast"};
+/* is there something solid between two points? The game's own line test, used as in its vehicle (5cb5c0) */
+static int blocked(u64 p,const f32*a,f32 x,f32 y,f32 z){
+    u64 k=AT(u64,p,0x578); if(!k) return 0; u8 ray[0x120] __attribute__((aligned(16))); u64 r=(u64)ray; f32 from_[3]={a[0],a[1],a[2]},to[3]={a[0]+x,a[1]+y,a[2]+z}; for(int i=0;i<0x120;i++) ray[i]=0;
+    FN(void,0x1306b24,u64,u64,u32)(r,AT(u64,k,0x188),15); AT(u32,r,0x74)=2; static const u8 KIND[8]={0,2,7,8,9,10,12,1}; for(int i=0;i<8;i++) FN(void,0x13052e4,u64,u32)(r,KIND[i]);          /* things, ground objects, invisible walls, three sorts of ground, trees, small things */
+    FN(void,0x13054d0,u64,const f32*,const f32*)(r,from_,to); FN(u32,0x1306b80,u64,u32)(r,0); int hit=AT(u8,r,0x30)!=0; FN(void,0x1306b58,u64)(r); return hit;
+}
+static void fly_step(u64 p){
+    static f32 at[3],yaw; static int was; f32*L=(f32*)(p+0x398); int on=fly||noclip;
+    if(on&&AT(u32,CAR,0)){ fly=noclip=on=0; say("Get out of the car first"); } if(tp.on){ was=0; flying=0; return; }
+    if(!on){ if(was){ soft=1; was=0; } flying=0;
+        if(soft){ static f32 y; f32 d=L[7]-y; y=L[7]; AT(f32,p,0x860)=AT(f32,p,0x20d0)=y; soft=d<.002f&&d>-.002f?soft+1:soft>1?soft-1:1; if(soft>30) soft=0; } return; }          /* after flying he lands without getting hurt, from any height */
+    u64 k=FN(u64,0x1530fd8,u64)(p),b=k?AT(u64,k,8):0,cam=AT(u64,p,0x2b8); if(!b||!cam) return; f32 h=AT(f32,AT(u64,AT(u64,MAIN,0x1d66ab0),0),0x64); if(!(h>0)) return; if(h>.1f) h=.1f;
+    if(!was){ for(int i=0;i<3;i++) at[i]=L[3+4*i]; yaw=angle(L[2],L[10]); was=1; } flying=!open;
+    f32*e=(f32*)(cam+0x5b0),f[3]={e[3]-e[0],e[4]-e[1],e[5]-e[2]},x=open?0:AT(s32,CAR,8)/32767.f,y=open?0:AT(s32,CAR,12)/32767.f; u32 q=open?0:fly_b; f32 n=f[0]*f[0]+f[2]*f[2],n3=n+f[1]*f[1]; if(n<1e-6f) return;
+    __asm__("fsqrt %s0,%s0":"+w"(n)); __asm__("fsqrt %s0,%s0":"+w"(n3)); f32 up=(q&X?1.f:0)-(q&B?1.f:0),s=FLYS[fly_i],v[3]={(f[0]/n3*y-f[2]/n*x)*s,(f[1]/n3*y+up)*s,(f[2]/n3*y+f[0]/n*x)*s};
+    { f32 d=0; for(int i=0;i<3;i++){ f32 w=L[3+4*i]-at[i]; d+=w*w; } if(d>900) for(int i=0;i<3;i++) at[i]=L[3+4*i]; }          /* the game took him elsewhere: go on from there */
+    if(!noclip) for(int i=0;i<3;i++){ f32 d=v[i]*h; if(d==0) continue; f32 g=d>0?1:-1; int hit=0;          /* each direction by itself, so that he slides along a wall */
+        if(i==1){ f32 o[3]={at[0],at[1]+.9f,at[2]}; hit=blocked(p,o,0,d+g*(g>0?1.f:.95f),0); } else for(int l=0;l<2&&!hit;l++){ f32 o[3]={at[0],at[1]+(l?1.4f:.35f),at[2]}; hit=blocked(p,o,i==0?d+g*.4f:0,0,i==2?d+g*.4f:0); }
+        if(hit) v[i]=0; }
+    for(int i=0;i<3;i++) at[i]+=v[i]*h; if(x!=0||y!=0) yaw=angle(f[0],f[2]);
+    f32 a=sine(yaw),c=sine(yaw+1.57079633f),M[12]={c,0,a,at[0],0,1,0,at[1],-a,0,c,at[2]},no[3]={0,0,0}; FN(void,0x12d3d24,u64,const f32*,u32)(b,M,1); FN(void,0x12d3210,u64,const f32*,f32)(b,no,1.1920929e-07f); AT(f32,p,0x860)=AT(f32,p,0x20d0)=at[1];
+}
+
 /* ---- every frame while playing ---- */
 static void cheats(void){
-    tables(); u64 p=player(); if(!p||!INFO) return; travel(p); weather(); arrows(); u64 c=world(0);
+    tables(); u64 p=player(); if(!p||!INFO) return; travel(p); fly_step(p); weather(); arrows(); u64 c=world(0);
     if(c){ moon_step(); if(!clock_stop) stopped=AT(f32,c,0xb8); else if(AT(f32,c,0xc0)<0) AT(f32,c,0xb8)=stopped; }
     if(no_damage||refill){ fill_hearts(); if(refill) refill--; }
     if(stamina_free) fill_stamina();

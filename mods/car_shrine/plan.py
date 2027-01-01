@@ -3,8 +3,6 @@ room_build.py makes room.blend from this; after that the .blend counts. Blocks a
 LIFT,TERMINAL,STAGE=(8.,0.,82.),(14.,0.,68.),(-10.,4.,78.)       # where you arrive, the rune stand, the monk (he looks towards -z)
 GATE=(-10.,4.,60.); BAY=(-10.,4.,50.)                            # the car standing in the bay opens the gate to the monk
 PLATE_DEEP=.2                                                    # the pressure plate in the bay is let into the floor this far, so the car rolls over its edge
-TIME=150                                                         # seconds from the start line to the last door; after that the door is shut
-START_LINE=(8.,0.,54.)
 # floors: cells x from, to, z from, z to (middles), height
 FLOORS=dict(court=(4,16,60,88,0),t1=(8,12,-68,-60,2),t2=(-12,-8,-68,-60,4),landing=(-12,-8,-24,-8,4),pad1=(-12,-8,16,24,4),finish=(-16,-4,44,88,4))
 ROAD0=[(8,z) for z in(56,52,48)]+[(12,z) for z in(48,44,40)]+[(16,z) for z in(40,36,32,28)]+[(12,z) for z in(28,24,20,16,12,4,-8)]          # height 0: the crooked road, the first door, up to the slope
@@ -14,7 +12,7 @@ SLOPES=[((12,-12),0,0),((0,-64),2,3),((-12,-36),4,2),((-12,-32),6,2)]           
 BEAMS=[(-8,-6,14,4),(-12,26,34,4)]                               # 3 m wide: x of the middle, z from, z to, height
 SINKING=[((12,0),0,1),((12,-4),0,1),((12,-20),2,0),((12,-24),2,0)]          # pieces of road that sink and come back: cell, height, beat
 PRESS=((12,8),0,1)                                               # a block that rises out of the road behind the first door: cell, height, beat. The same beat as the two pieces behind it: when it is down, they are up, so it is one run of 20 m
-LAST_DOOR=((-12,36),4)                                           # the block that is open only while the time runs; it rises when the time is up
+LAST_DOOR=((-12,36),4,0)                                         # the last block: cell, height, beat. A wall at the end of the beam that sinks into the road and comes up again like the others
 BEAT=10.                                                         # seconds up, seconds down, moving included
 SINK_SPEED,PRESS_SPEED=.06,.06                                    # how fast those blocks move, in metres per thirtieth of a second: .06 = 1.8 m a second. The game's slow blocks use .05 to .15; its doors .4 to 1.5, which throws everything off that stands on them
 DOORS=[(56,1,8,0),(12,1,12,0),(-32,1,12,2),(40,-1,-12,4)]        # walls across a lane: z, lane (1 right, -1 left), cell of the door, height of its floor

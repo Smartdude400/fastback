@@ -1,9 +1,14 @@
 # How the car drives. Change a number, save, close the game, run go.cmd.
 # name | number | what it does (unit)
-turn_circle | 6.0  | tightest curve when slow (metres; smaller = tighter)
-turn_grip   | 13   | how hard it can corner when fast (metres per second, every second; bigger = sharper turns at speed)
-steer_quick | 6    | how quickly the steering follows the stick (bigger = quicker)
-side_grip   | 7    | how firmly the tyres hold sideways (small = slides like on ice, big = on rails)
-flat        | 14   | how firmly the car stays level instead of leaning
-hill        | 1.6  | strength uphill while W is held: the car keeps the speed it came with, never more (smaller = it gets slower on steep ramps)
-reverse     | 5.5  | how fast it drives backwards with S (metres per second)
+top_speed   | 20   | fastest (metres per second; 20 = 72 km/h)
+speed_up    | 9    | how quickly W makes it faster (metres per second, every second)
+uphill      | 12   | how much weaker W is on a ramp (0 = as strong as on flat ground)
+brake       | 18   | how hard S brakes
+roll_out    | 4    | how quickly it gets slower with no key
+reverse     | 6    | fastest backwards (metres per second)
+steer_time  | 0.45 | how long A or D must be held until the wheels are turned all the way (seconds; bigger = calmer)
+steer_back  | 0.2  | how long they take from there back to straight after letting go (seconds)
+turn_circle | 6    | tightest curve when slow (metres; smaller = tighter)
+turn_grip   | 13   | how hard it can corner when fast (bigger = sharper turns at speed)
+side_grip   | 60   | how quickly sideways sliding stops (small = slides like on ice)
+gravity     | 20   | how fast it falls after a jump (metres per second, every second; smaller = longer jumps)

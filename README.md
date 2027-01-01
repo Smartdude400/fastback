@@ -13,13 +13,13 @@ There are no game files in here. You need your own copy of the game. The install
 
 **Fastback Car.** A car Link can drive. He opens the door, gets in, steers, and leans out of the window to shoot his bow.
 
-**Fastback Shrine.** A new shrine in Hyrule Field. It gives you a rune that calls the car, and then a driving test over a pit, against the clock.
+**Fastback Shrine.** A new shrine in Hyrule Field. It gives you a rune that calls the car, and then a driving test over a pit.
 
 ![Plan of the course](docs/images/course.jpg)
 
 *The course, drawn with plain blocks. Red blocks move. Park on the green field to finish.*
 
-**Mod menu.** Cheats, items, teleport, time and weather, monsters and vehicles. The car needs it. It shows up in the mod list as "Mob Spawner".
+**Mod menu.** Cheats, flying and noclip, items, teleport, time and weather, monsters and vehicles. It can also unlock shrines, towers, abilities and quests. That goes into your save for good, so keep a save of your own first. The car needs it. It shows up in the mod list as "Mob Spawner".
 
 ## Install
 

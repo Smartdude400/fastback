@@ -11,3 +11,5 @@ c_speed   0xce9810    0xcd7410,0xcd7434
 c_gate    0x10b7a40   0xc43cbc
 # the weather
 c_sky     0x14315d4   0x1429080,0x1429094
+# the horse's camera reads the stick: in the car nobody may take it for riding (see c_ridecam)
+c_ridecam 0xd57fe0   0xc28ffc
