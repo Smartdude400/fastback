@@ -1,5 +1,7 @@
 ![Fastback](docs/images/banner.jpg)
 
+*I promise it looks better in game. Nintendo's lawyers just won't let me prove it.*
+
 Three mods for *Breath of the Wild* 1.9.0 in **Savage Wind**, a PC recompilation.
 
 There are no game files in here. You need your own copy of the game. The installer builds the mods from it on your computer.
