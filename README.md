@@ -26,7 +26,7 @@ You need Windows, [Python](https://www.python.org) 3.12 or newer, [Blender](http
 2. Open a terminal in its folder: `python -m pip install numpy scipy pillow capstone`
 3. Close the game and double-click `Install Fastback mods.cmd`. It takes a few minutes the first time.
 
-It fetches the [modkit](https://github.com/Smartdude400/botw-modkit) by itself. If it can't find Savage Wind, it asks where it is. Your save is backed up first.
+It fetches the [toolkit](https://github.com/Smartdude400/savage-wind-mod-toolkit) by itself. If it can't find Savage Wind, it asks where it is. Your save is backed up first.
 
 The shrine is south-east of Hyrule Castle. The mod menu can take you there: Teleport, Other places.
 

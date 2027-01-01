@@ -17,11 +17,11 @@ def script(f,*a): return ['--python-exit-code','1','-P',f,*(['--',*a] if a else 
 def old(out,*src):
     """must 'out' be made again? yes if it is missing or older than what it is made from"""
     return FRESH or not out.exists() or any(s.exists() and s.stat().st_mtime>out.stat().st_mtime for s in src)
-KIT_URL='https://github.com/Smartdude400/botw-modkit'; KIT_TAG='v1.0.0'
+KIT_URL='https://github.com/Smartdude400/savage-wind-mod-toolkit'; KIT_TAG='v1.0.1'
 def get_kit():
     """the modkit these mods are built with: next to this folder, or downloaded from its own repository"""
     if (KIT/'kit.py').exists(): return
-    import shutil; near=ROOT.parent/'botw-modkit/modkit'
+    import shutil; near=ROOT.parent/'savage-wind-mod-toolkit/modkit'
     if (near/'kit.py').exists(): say('Taking the modkit from '+str(near)); shutil.copytree(near,KIT,ignore=lambda d,L:{x for x in L if x in('__pycache__','drafts','target') or Path(d)==near and x in('cache','bench','backups','combine','settings.json','MY_NOTES.md')}); return
     import urllib.request,urllib.error,zipfile,io; u=f'{KIT_URL}/archive/refs/tags/{KIT_TAG}.zip'; say('Downloading the modkit: '+u)
     try: b=urllib.request.urlopen(u,timeout=60).read()
